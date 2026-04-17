@@ -1,0 +1,146 @@
+Station,Score_Bin,Target,Mean_Target_Value,Sample_Size
+Sociometric,Low (0-2),Overall Average Soc,3.733333333333333,3
+Sociometric,Low (0-2),Professional Level Soc,3.233333333333333,3
+Sociometric,Low (0-2),Reliability Soc,4.133333333333334,3
+Sociometric,Low (0-2),Job Fit Soc,3.8000000000000003,3
+Sociometric,Low (0-2),Total Votes,2.3333333333333335,3
+Sociometric,Med-Low (2-3),Overall Average Soc,3.8866666666666667,6
+Sociometric,Med-Low (2-3),Professional Level Soc,3.8666666666666667,6
+Sociometric,Med-Low (2-3),Reliability Soc,3.9333333333333336,6
+Sociometric,Med-Low (2-3),Job Fit Soc,3.85,6
+Sociometric,Med-Low (2-3),Total Votes,1.3333333333333333,6
+Sociometric,Medium (3-4),Overall Average Soc,4.33,10
+Sociometric,Medium (3-4),Professional Level Soc,3.97,10
+Sociometric,Medium (3-4),Reliability Soc,4.609999999999999,10
+Sociometric,Medium (3-4),Job Fit Soc,4.36,10
+Sociometric,Medium (3-4),Total Votes,1.8,10
+Sociometric,Med-High (4-5),Overall Average Soc,3.5741176470588236,34
+Sociometric,Med-High (4-5),Professional Level Soc,3.320588235294118,34
+Sociometric,Med-High (4-5),Reliability Soc,3.8117647058823536,34
+Sociometric,Med-High (4-5),Job Fit Soc,3.635294117647059,34
+Sociometric,Med-High (4-5),Total Votes,1.3823529411764706,34
+Sociometric,High (5+),Overall Average Soc,3.5055882352941183,102
+Sociometric,High (5+),Professional Level Soc,3.3617647058823525,102
+Sociometric,High (5+),Reliability Soc,4.175490196078431,102
+Sociometric,High (5+),Job Fit Soc,3.5921568627450977,102
+Sociometric,High (5+),Total Votes,1.5,102
+Personal Interview,Low (0-2),Overall Average Soc,0.5599999999999999,20
+Personal Interview,Low (0-2),Professional Level Soc,0.485,20
+Personal Interview,Low (0-2),Reliability Soc,0.62,20
+Personal Interview,Low (0-2),Job Fit Soc,0.5700000000000001,20
+Personal Interview,Low (0-2),Total Votes,0.4,20
+Personal Interview,Medium (3-4),Overall Average Soc,3.1475,4
+Personal Interview,Medium (3-4),Professional Level Soc,3.2,4
+Personal Interview,Medium (3-4),Reliability Soc,3.225,4
+Personal Interview,Medium (3-4),Job Fit Soc,3.325,4
+Personal Interview,Medium (3-4),Total Votes,3.0,4
+Personal Interview,Med-High (4-5),Overall Average Soc,3.5271428571428567,7
+Personal Interview,Med-High (4-5),Professional Level Soc,3.1714285714285717,7
+Personal Interview,Med-High (4-5),Reliability Soc,3.614285714285714,7
+Personal Interview,Med-High (4-5),Job Fit Soc,3.542857142857143,7
+Personal Interview,Med-High (4-5),Total Votes,0.5714285714285714,7
+Personal Interview,High (5+),Overall Average Soc,4.100241935483871,124
+Personal Interview,High (5+),Professional Level Soc,3.9008064516129037,124
+Personal Interview,High (5+),Reliability Soc,4.733870967741935,124
+Personal Interview,High (5+),Job Fit Soc,4.182258064516129,124
+Personal Interview,High (5+),Total Votes,1.685483870967742,124
+Tent Building,Low (0-2),Overall Average Soc,3.124193548387097,62
+Tent Building,Low (0-2),Professional Level Soc,3.003225806451613,62
+Tent Building,Low (0-2),Reliability Soc,4.129032258064516,62
+Tent Building,Low (0-2),Job Fit Soc,3.206451612903226,62
+Tent Building,Low (0-2),Total Votes,0.7258064516129032,62
+Tent Building,Med-Low (2-3),Overall Average Soc,2.9,2
+Tent Building,Med-Low (2-3),Professional Level Soc,2.25,2
+Tent Building,Med-Low (2-3),Reliability Soc,3.25,2
+Tent Building,Med-Low (2-3),Job Fit Soc,2.85,2
+Tent Building,Med-Low (2-3),Total Votes,2.0,2
+Tent Building,Medium (3-4),Overall Average Soc,4.866666666666666,9
+Tent Building,Medium (3-4),Professional Level Soc,4.566666666666666,9
+Tent Building,Medium (3-4),Reliability Soc,5.144444444444444,9
+Tent Building,Medium (3-4),Job Fit Soc,4.855555555555556,9
+Tent Building,Medium (3-4),Total Votes,2.2222222222222223,9
+Tent Building,Med-High (4-5),Overall Average Soc,3.03,10
+Tent Building,Med-High (4-5),Professional Level Soc,2.83,10
+Tent Building,Med-High (4-5),Reliability Soc,3.22,10
+Tent Building,Med-High (4-5),Job Fit Soc,3.09,10
+Tent Building,Med-High (4-5),Total Votes,0.3,10
+Tent Building,High (5+),Overall Average Soc,3.934861111111111,72
+Tent Building,High (5+),Professional Level Soc,3.726388888888889,72
+Tent Building,High (5+),Reliability Soc,4.1194444444444445,72
+Tent Building,High (5+),Job Fit Soc,4.013888888888889,72
+Tent Building,High (5+),Total Votes,2.236111111111111,72
+ObjectBuilding,Low (0-2),Overall Average Soc,2.8,4
+ObjectBuilding,Low (0-2),Professional Level Soc,2.425,4
+ObjectBuilding,Low (0-2),Reliability Soc,3.1,4
+ObjectBuilding,Low (0-2),Job Fit Soc,2.85,4
+ObjectBuilding,Low (0-2),Total Votes,1.75,4
+ObjectBuilding,Med-Low (2-3),Overall Average Soc,0.0,1
+ObjectBuilding,Med-Low (2-3),Professional Level Soc,0.0,1
+ObjectBuilding,Med-Low (2-3),Reliability Soc,0.0,1
+ObjectBuilding,Med-Low (2-3),Job Fit Soc,0.0,1
+ObjectBuilding,Med-Low (2-3),Total Votes,0.0,1
+ObjectBuilding,Medium (3-4),Overall Average Soc,2.8645454545454543,11
+ObjectBuilding,Medium (3-4),Professional Level Soc,2.7181818181818183,11
+ObjectBuilding,Medium (3-4),Reliability Soc,2.9818181818181815,11
+ObjectBuilding,Medium (3-4),Job Fit Soc,2.9272727272727277,11
+ObjectBuilding,Medium (3-4),Total Votes,1.8181818181818181,11
+ObjectBuilding,Med-High (4-5),Overall Average Soc,3.4229999999999996,20
+ObjectBuilding,Med-High (4-5),Professional Level Soc,3.3950000000000005,20
+ObjectBuilding,Med-High (4-5),Reliability Soc,3.59,20
+ObjectBuilding,Med-High (4-5),Job Fit Soc,3.425,20
+ObjectBuilding,Med-High (4-5),Total Votes,1.25,20
+ObjectBuilding,High (5+),Overall Average Soc,3.745714285714286,119
+ObjectBuilding,High (5+),Professional Level Soc,3.5369747899159663,119
+ObjectBuilding,High (5+),Reliability Soc,4.374789915966387,119
+ObjectBuilding,High (5+),Job Fit Soc,3.831932773109244,119
+ObjectBuilding,High (5+),Total Votes,1.5210084033613445,119
+Water Station,Low (0-2),Overall Average Soc,3.8598969072164944,97
+Water Station,Low (0-2),Professional Level Soc,3.6278350515463913,97
+Water Station,Low (0-2),Reliability Soc,4.061855670103093,97
+Water Station,Low (0-2),Job Fit Soc,3.9247422680412374,97
+Water Station,Low (0-2),Total Votes,2.0103092783505154,97
+Water Station,Med-Low (2-3),Overall Average Soc,4.14,1
+Water Station,Med-Low (2-3),Professional Level Soc,4.6,1
+Water Station,Med-Low (2-3),Reliability Soc,4.1,1
+Water Station,Med-Low (2-3),Job Fit Soc,4.0,1
+Water Station,Med-Low (2-3),Total Votes,0.0,1
+Water Station,Medium (3-4),Overall Average Soc,1.0516666666666665,6
+Water Station,Medium (3-4),Professional Level Soc,1.1166666666666667,6
+Water Station,Medium (3-4),Reliability Soc,0.9833333333333334,6
+Water Station,Medium (3-4),Job Fit Soc,1.0833333333333333,6
+Water Station,Medium (3-4),Total Votes,0.8333333333333334,6
+Water Station,Med-High (4-5),Overall Average Soc,3.3627272727272723,11
+Water Station,Med-High (4-5),Professional Level Soc,3.272727272727273,11
+Water Station,Med-High (4-5),Reliability Soc,3.5454545454545454,11
+Water Station,Med-High (4-5),Job Fit Soc,3.472727272727273,11
+Water Station,Med-High (4-5),Total Votes,0.18181818181818182,11
+Water Station,High (5+),Overall Average Soc,3.3765,40
+Water Station,High (5+),Professional Level Soc,3.2299999999999995,40
+Water Station,High (5+),Reliability Soc,4.865,40
+Water Station,High (5+),Job Fit Soc,3.4675000000000002,40
+Water Station,High (5+),Total Votes,0.775,40
+Group Discussion,Low (0-2),Overall Average Soc,4.680124999999999,80
+Group Discussion,Low (0-2),Professional Level Soc,4.39875,80
+Group Discussion,Low (0-2),Reliability Soc,4.925,80
+Group Discussion,Low (0-2),Job Fit Soc,4.758750000000001,80
+Group Discussion,Low (0-2),Total Votes,2.075,80
+Group Discussion,Med-Low (2-3),Overall Average Soc,4.4399999999999995,4
+Group Discussion,Med-Low (2-3),Professional Level Soc,4.5,4
+Group Discussion,Med-Low (2-3),Reliability Soc,4.675000000000001,4
+Group Discussion,Med-Low (2-3),Job Fit Soc,4.725,4
+Group Discussion,Med-Low (2-3),Total Votes,1.5,4
+Group Discussion,Medium (3-4),Overall Average Soc,1.7900000000000003,7
+Group Discussion,Medium (3-4),Professional Level Soc,1.542857142857143,7
+Group Discussion,Medium (3-4),Reliability Soc,1.8714285714285717,7
+Group Discussion,Medium (3-4),Job Fit Soc,1.7857142857142858,7
+Group Discussion,Medium (3-4),Total Votes,1.1428571428571428,7
+Group Discussion,Med-High (4-5),Overall Average Soc,2.7199999999999998,20
+Group Discussion,Med-High (4-5),Professional Level Soc,2.6149999999999998,20
+Group Discussion,Med-High (4-5),Reliability Soc,2.8899999999999997,20
+Group Discussion,Med-High (4-5),Job Fit Soc,2.825,20
+Group Discussion,Med-High (4-5),Total Votes,1.0,20
+Group Discussion,High (5+),Overall Average Soc,2.2229545454545456,44
+Group Discussion,High (5+),Professional Level Soc,2.1681818181818184,44
+Group Discussion,High (5+),Reliability Soc,3.5,44
+Group Discussion,High (5+),Job Fit Soc,2.2613636363636362,44
+Group Discussion,High (5+),Total Votes,0.75,44

@@ -1,0 +1,36 @@
+Test,Target,Correlation,N_Samples
+Sociometric,Social Grade – Course,0.00479407628309983,150
+Sociometric,Social Grade – Regular Service,0.009998238282871637,122
+Sociometric,Total Votes,0.03921702145546504,152
+Sociometric,Training Commander,-0.10396489279891367,152
+Sociometric,Overall Average Soc,0.09414786375011772,89
+Personal Interview,Social Grade – Course,0.004532820469000525,134
+Personal Interview,Social Grade – Regular Service,-0.013161377888935843,110
+Personal Interview,Total Votes,-0.020567297409319753,135
+Personal Interview,Training Commander,0.12511519386299005,135
+Personal Interview,Overall Average Soc,-0.06629013940133285,89
+Lecture,Social Grade – Course,0.020219157606104293,150
+Lecture,Social Grade – Regular Service,-0.01008793497632969,122
+Lecture,Total Votes,0.07961020825746998,152
+Lecture,Training Commander,-0.05529000592818457,152
+Lecture,Overall Average Soc,-0.17177881413557727,89
+Tent Building,Social Grade – Course,0.05515877233400375,93
+Tent Building,Social Grade – Regular Service,0.029071978532742113,81
+Tent Building,Total Votes,0.11954278512620947,93
+Tent Building,Training Commander,0.1749777009059476,93
+Tent Building,Overall Average Soc,-0.05614195384695623,59
+ObjectBuilding,Social Grade – Course,0.012071026330107353,149
+ObjectBuilding,Social Grade – Regular Service,0.0072257940870091,121
+ObjectBuilding,Total Votes,0.07903600279253978,151
+ObjectBuilding,Training Commander,0.05765948016244765,151
+ObjectBuilding,Overall Average Soc,-0.023725489728039482,89
+Water Station,Social Grade – Course,0.029135477392627476,57
+Water Station,Social Grade – Regular Service,0.2865626855863602,41
+Water Station,Total Votes,0.01049857578978791,59
+Water Station,Training Commander,0.1364844544530822,59
+Water Station,Overall Average Soc,0.45889882166014406,30
+Group Discussion,Social Grade – Course,-0.143340174900706,73
+Group Discussion,Social Grade – Regular Service,0.11596483544627346,57
+Group Discussion,Total Votes,-0.10284386459698278,75
+Group Discussion,Training Commander,0.009972989711609525,75
+Group Discussion,Overall Average Soc,0.09576208917395572,30

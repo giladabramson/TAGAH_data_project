@@ -1,0 +1,352 @@
+Team Number,Station,Target,Correlation
+6,All Stations Avg,Overall Average Soc,
+7,All Stations Avg,Overall Average Soc,0.0525
+8,All Stations Avg,Overall Average Soc,0.1997
+9,All Stations Avg,Overall Average Soc,-0.3484
+10,All Stations Avg,Overall Average Soc,0.1759
+11,All Stations Avg,Overall Average Soc,
+12,All Stations Avg,Overall Average Soc,0.0392
+13,All Stations Avg,Overall Average Soc,-0.1710
+14,All Stations Avg,Overall Average Soc,
+6,All Stations Avg,Social Grade – Course,-0.2130
+7,All Stations Avg,Social Grade – Course,-0.0665
+8,All Stations Avg,Social Grade – Course,0.2343
+9,All Stations Avg,Social Grade – Course,-0.5643
+10,All Stations Avg,Social Grade – Course,0.2116
+11,All Stations Avg,Social Grade – Course,0.0992
+12,All Stations Avg,Social Grade – Course,-0.0847
+13,All Stations Avg,Social Grade – Course,0.3655
+14,All Stations Avg,Social Grade – Course,0.0026
+6,All Stations Avg,Social Grade – Regular Service,-0.0124
+7,All Stations Avg,Social Grade – Regular Service,-0.1677
+8,All Stations Avg,Social Grade – Regular Service,-0.2384
+9,All Stations Avg,Social Grade – Regular Service,-0.4746
+10,All Stations Avg,Social Grade – Regular Service,0.4001
+11,All Stations Avg,Social Grade – Regular Service,0.5333
+12,All Stations Avg,Social Grade – Regular Service,-0.0690
+13,All Stations Avg,Social Grade – Regular Service,0.1155
+14,All Stations Avg,Social Grade – Regular Service,0.3654
+6,Group Discussion,Overall Average Soc,
+7,Group Discussion,Overall Average Soc,
+8,Group Discussion,Overall Average Soc,
+9,Group Discussion,Overall Average Soc,
+10,Group Discussion,Overall Average Soc,
+11,Group Discussion,Overall Average Soc,
+12,Group Discussion,Overall Average Soc,-0.0961
+13,Group Discussion,Overall Average Soc,0.2227
+14,Group Discussion,Overall Average Soc,
+6,Group Discussion,Social Grade – Course,
+7,Group Discussion,Social Grade – Course,
+8,Group Discussion,Social Grade – Course,
+9,Group Discussion,Social Grade – Course,
+10,Group Discussion,Social Grade – Course,
+11,Group Discussion,Social Grade – Course,0.0328
+12,Group Discussion,Social Grade – Course,-0.1542
+13,Group Discussion,Social Grade – Course,0.1477
+14,Group Discussion,Social Grade – Course,-0.4224
+6,Group Discussion,Social Grade – Regular Service,
+7,Group Discussion,Social Grade – Regular Service,
+8,Group Discussion,Social Grade – Regular Service,
+9,Group Discussion,Social Grade – Regular Service,
+10,Group Discussion,Social Grade – Regular Service,
+11,Group Discussion,Social Grade – Regular Service,-0.2008
+12,Group Discussion,Social Grade – Regular Service,0.2982
+13,Group Discussion,Social Grade – Regular Service,0.4906
+14,Group Discussion,Social Grade – Regular Service,0.0550
+6,Knot Passing while Rappelling (lower harness),Overall Average Soc,
+7,Knot Passing while Rappelling (lower harness),Overall Average Soc,-0.0653
+8,Knot Passing while Rappelling (lower harness),Overall Average Soc,0.6858
+9,Knot Passing while Rappelling (lower harness),Overall Average Soc,0.1096
+10,Knot Passing while Rappelling (lower harness),Overall Average Soc,0.0016
+11,Knot Passing while Rappelling (lower harness),Overall Average Soc,
+12,Knot Passing while Rappelling (lower harness),Overall Average Soc,-0.1301
+13,Knot Passing while Rappelling (lower harness),Overall Average Soc,-0.0501
+14,Knot Passing while Rappelling (lower harness),Overall Average Soc,
+6,Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.0980
+7,Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.4082
+8,Knot Passing while Rappelling (lower harness),Social Grade – Course,0.1926
+9,Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.1112
+10,Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.1768
+11,Knot Passing while Rappelling (lower harness),Social Grade – Course,0.1006
+12,Knot Passing while Rappelling (lower harness),Social Grade – Course,0.0848
+13,Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.1848
+14,Knot Passing while Rappelling (lower harness),Social Grade – Course,0.0819
+6,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,0.2766
+7,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.3195
+8,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.2170
+9,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.1289
+10,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.1764
+11,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,0.4847
+12,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,0.3250
+13,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,0.0268
+14,Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.0277
+6,Knot Passing while Rappelling (upper harness),Overall Average Soc,
+7,Knot Passing while Rappelling (upper harness),Overall Average Soc,-0.1602
+8,Knot Passing while Rappelling (upper harness),Overall Average Soc,0.0868
+9,Knot Passing while Rappelling (upper harness),Overall Average Soc,0.2027
+10,Knot Passing while Rappelling (upper harness),Overall Average Soc,0.4622
+11,Knot Passing while Rappelling (upper harness),Overall Average Soc,
+12,Knot Passing while Rappelling (upper harness),Overall Average Soc,-0.2461
+13,Knot Passing while Rappelling (upper harness),Overall Average Soc,-0.0197
+14,Knot Passing while Rappelling (upper harness),Overall Average Soc,
+6,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.0856
+7,Knot Passing while Rappelling (upper harness),Social Grade – Course,-0.4009
+8,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.0862
+9,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.1347
+10,Knot Passing while Rappelling (upper harness),Social Grade – Course,-0.0000
+11,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.2033
+12,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.1626
+13,Knot Passing while Rappelling (upper harness),Social Grade – Course,-0.1912
+14,Knot Passing while Rappelling (upper harness),Social Grade – Course,0.0819
+6,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,0.2741
+7,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,-0.4482
+8,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,-0.3144
+9,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,0.3480
+10,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,-0.1416
+11,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,0.2799
+12,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,-0.0000
+13,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,0.0237
+14,Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,-0.0277
+6,Lecture,Overall Average Soc,
+7,Lecture,Overall Average Soc,-0.0471
+8,Lecture,Overall Average Soc,-0.3448
+9,Lecture,Overall Average Soc,-0.3097
+10,Lecture,Overall Average Soc,-0.3549
+11,Lecture,Overall Average Soc,
+12,Lecture,Overall Average Soc,-0.0048
+13,Lecture,Overall Average Soc,-0.1655
+14,Lecture,Overall Average Soc,
+6,Lecture,Social Grade – Course,-0.3359
+7,Lecture,Social Grade – Course,0.2212
+8,Lecture,Social Grade – Course,0.1404
+9,Lecture,Social Grade – Course,-0.2122
+10,Lecture,Social Grade – Course,-0.0487
+11,Lecture,Social Grade – Course,0.3065
+12,Lecture,Social Grade – Course,0.0734
+13,Lecture,Social Grade – Course,-0.2555
+14,Lecture,Social Grade – Course,0.2437
+6,Lecture,Social Grade – Regular Service,-0.3349
+7,Lecture,Social Grade – Regular Service,0.1154
+8,Lecture,Social Grade – Regular Service,-0.1327
+9,Lecture,Social Grade – Regular Service,-0.3268
+10,Lecture,Social Grade – Regular Service,0.1370
+11,Lecture,Social Grade – Regular Service,0.2409
+12,Lecture,Social Grade – Regular Service,-0.0510
+13,Lecture,Social Grade – Regular Service,-0.1834
+14,Lecture,Social Grade – Regular Service,0.4145
+6,Lower-body Rappelling & Locking,Overall Average Soc,
+7,Lower-body Rappelling & Locking,Overall Average Soc,-0.0480
+8,Lower-body Rappelling & Locking,Overall Average Soc,0.3076
+9,Lower-body Rappelling & Locking,Overall Average Soc,-0.2660
+10,Lower-body Rappelling & Locking,Overall Average Soc,0.3130
+11,Lower-body Rappelling & Locking,Overall Average Soc,
+12,Lower-body Rappelling & Locking,Overall Average Soc,0.5231
+13,Lower-body Rappelling & Locking,Overall Average Soc,-0.4530
+14,Lower-body Rappelling & Locking,Overall Average Soc,
+6,Lower-body Rappelling & Locking,Social Grade – Course,0.2612
+7,Lower-body Rappelling & Locking,Social Grade – Course,-0.4966
+8,Lower-body Rappelling & Locking,Social Grade – Course,0.0522
+9,Lower-body Rappelling & Locking,Social Grade – Course,-0.2672
+10,Lower-body Rappelling & Locking,Social Grade – Course,0.5169
+11,Lower-body Rappelling & Locking,Social Grade – Course,-0.0364
+12,Lower-body Rappelling & Locking,Social Grade – Course,0.0040
+13,Lower-body Rappelling & Locking,Social Grade – Course,0.1440
+14,Lower-body Rappelling & Locking,Social Grade – Course,0.0819
+6,Lower-body Rappelling & Locking,Social Grade – Regular Service,0.2717
+7,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.4534
+8,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.1314
+9,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.3332
+10,Lower-body Rappelling & Locking,Social Grade – Regular Service,0.6958
+11,Lower-body Rappelling & Locking,Social Grade – Regular Service,0.5545
+12,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.2532
+13,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.4173
+14,Lower-body Rappelling & Locking,Social Grade – Regular Service,-0.0277
+6,ObjectBuilding,Overall Average Soc,
+7,ObjectBuilding,Overall Average Soc,-0.5845
+8,ObjectBuilding,Overall Average Soc,-0.2163
+9,ObjectBuilding,Overall Average Soc,0.2481
+10,ObjectBuilding,Overall Average Soc,-0.2153
+11,ObjectBuilding,Overall Average Soc,
+12,ObjectBuilding,Overall Average Soc,0.0455
+13,ObjectBuilding,Overall Average Soc,-0.3014
+14,ObjectBuilding,Overall Average Soc,
+6,ObjectBuilding,Social Grade – Course,-0.0971
+7,ObjectBuilding,Social Grade – Course,-0.1250
+8,ObjectBuilding,Social Grade – Course,-0.3880
+9,ObjectBuilding,Social Grade – Course,-0.0884
+10,ObjectBuilding,Social Grade – Course,0.0000
+11,ObjectBuilding,Social Grade – Course,-0.0892
+12,ObjectBuilding,Social Grade – Course,0.0062
+13,ObjectBuilding,Social Grade – Course,0.2743
+14,ObjectBuilding,Social Grade – Course,0.2100
+6,ObjectBuilding,Social Grade – Regular Service,0.0545
+7,ObjectBuilding,Social Grade – Regular Service,-0.5870
+8,ObjectBuilding,Social Grade – Regular Service,-0.2081
+9,ObjectBuilding,Social Grade – Regular Service,-0.0790
+10,ObjectBuilding,Social Grade – Regular Service,0.3595
+11,ObjectBuilding,Social Grade – Regular Service,-0.0434
+12,ObjectBuilding,Social Grade – Regular Service,-0.1965
+13,ObjectBuilding,Social Grade – Regular Service,-0.4357
+14,ObjectBuilding,Social Grade – Regular Service,0.4247
+6,Personal Interview,Overall Average Soc,
+7,Personal Interview,Overall Average Soc,-0.2560
+8,Personal Interview,Overall Average Soc,0.3712
+9,Personal Interview,Overall Average Soc,-0.4590
+10,Personal Interview,Overall Average Soc,0.1813
+11,Personal Interview,Overall Average Soc,
+12,Personal Interview,Overall Average Soc,-0.2510
+13,Personal Interview,Overall Average Soc,-0.3640
+14,Personal Interview,Overall Average Soc,
+6,Personal Interview,Social Grade – Course,0.4075
+7,Personal Interview,Social Grade – Course,0.0000
+8,Personal Interview,Social Grade – Course,0.2324
+9,Personal Interview,Social Grade – Course,-0.4884
+10,Personal Interview,Social Grade – Course,0.6203
+11,Personal Interview,Social Grade – Course,-0.1715
+12,Personal Interview,Social Grade – Course,-0.5030
+13,Personal Interview,Social Grade – Course,0.2695
+14,Personal Interview,Social Grade – Course,
+6,Personal Interview,Social Grade – Regular Service,0.2449
+7,Personal Interview,Social Grade – Regular Service,-0.3173
+8,Personal Interview,Social Grade – Regular Service,0.5430
+9,Personal Interview,Social Grade – Regular Service,-0.4068
+10,Personal Interview,Social Grade – Regular Service,0.4701
+11,Personal Interview,Social Grade – Regular Service,-0.2002
+12,Personal Interview,Social Grade – Regular Service,-0.3014
+13,Personal Interview,Social Grade – Regular Service,0.0180
+14,Personal Interview,Social Grade – Regular Service,
+6,Prusik Climbing & Knot Passing,Overall Average Soc,
+7,Prusik Climbing & Knot Passing,Overall Average Soc,0.3457
+8,Prusik Climbing & Knot Passing,Overall Average Soc,0.3295
+9,Prusik Climbing & Knot Passing,Overall Average Soc,-0.4722
+10,Prusik Climbing & Knot Passing,Overall Average Soc,0.3832
+11,Prusik Climbing & Knot Passing,Overall Average Soc,
+12,Prusik Climbing & Knot Passing,Overall Average Soc,0.3150
+13,Prusik Climbing & Knot Passing,Overall Average Soc,-0.2927
+14,Prusik Climbing & Knot Passing,Overall Average Soc,
+6,Prusik Climbing & Knot Passing,Social Grade – Course,-0.0311
+7,Prusik Climbing & Knot Passing,Social Grade – Course,0.0000
+8,Prusik Climbing & Knot Passing,Social Grade – Course,0.3574
+9,Prusik Climbing & Knot Passing,Social Grade – Course,0.1606
+10,Prusik Climbing & Knot Passing,Social Grade – Course,-0.0514
+11,Prusik Climbing & Knot Passing,Social Grade – Course,-0.1697
+12,Prusik Climbing & Knot Passing,Social Grade – Course,-0.0473
+13,Prusik Climbing & Knot Passing,Social Grade – Course,0.2090
+14,Prusik Climbing & Knot Passing,Social Grade – Course,0.0819
+6,Prusik Climbing & Knot Passing,Social Grade – Regular Service,0.1551
+7,Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.0463
+8,Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.0920
+9,Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.3480
+10,Prusik Climbing & Knot Passing,Social Grade – Regular Service,0.3715
+11,Prusik Climbing & Knot Passing,Social Grade – Regular Service,0.0962
+12,Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.1346
+13,Prusik Climbing & Knot Passing,Social Grade – Regular Service,0.4410
+14,Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.0277
+6,Sociometric,Overall Average Soc,
+7,Sociometric,Overall Average Soc,0.1583
+8,Sociometric,Overall Average Soc,0.2008
+9,Sociometric,Overall Average Soc,-0.2035
+10,Sociometric,Overall Average Soc,-0.2555
+11,Sociometric,Overall Average Soc,
+12,Sociometric,Overall Average Soc,0.2028
+13,Sociometric,Overall Average Soc,0.2394
+14,Sociometric,Overall Average Soc,
+6,Sociometric,Social Grade – Course,-0.3359
+7,Sociometric,Social Grade – Course,0.3747
+8,Sociometric,Social Grade – Course,0.1507
+9,Sociometric,Social Grade – Course,-0.4276
+10,Sociometric,Social Grade – Course,0.1453
+11,Sociometric,Social Grade – Course,-0.0550
+12,Sociometric,Social Grade – Course,-0.1249
+13,Sociometric,Social Grade – Course,0.3756
+14,Sociometric,Social Grade – Course,0.0512
+6,Sociometric,Social Grade – Regular Service,-0.2728
+7,Sociometric,Social Grade – Regular Service,0.2731
+8,Sociometric,Social Grade – Regular Service,-0.0317
+9,Sociometric,Social Grade – Regular Service,-0.2935
+10,Sociometric,Social Grade – Regular Service,-0.0318
+11,Sociometric,Social Grade – Regular Service,0.3166
+12,Sociometric,Social Grade – Regular Service,-0.2315
+13,Sociometric,Social Grade – Regular Service,-0.1471
+14,Sociometric,Social Grade – Regular Service,0.1594
+6,Technical Interview,Overall Average Soc,
+7,Technical Interview,Overall Average Soc,0.6367
+8,Technical Interview,Overall Average Soc,-0.3547
+9,Technical Interview,Overall Average Soc,-0.1105
+10,Technical Interview,Overall Average Soc,0.3902
+11,Technical Interview,Overall Average Soc,
+12,Technical Interview,Overall Average Soc,-0.2698
+13,Technical Interview,Overall Average Soc,0.3812
+14,Technical Interview,Overall Average Soc,
+6,Technical Interview,Social Grade – Course,-0.5439
+7,Technical Interview,Social Grade – Course,0.0000
+8,Technical Interview,Social Grade – Course,0.1490
+9,Technical Interview,Social Grade – Course,-0.4407
+10,Technical Interview,Social Grade – Course,0.0965
+11,Technical Interview,Social Grade – Course,-0.1672
+12,Technical Interview,Social Grade – Course,0.0746
+13,Technical Interview,Social Grade – Course,0.1568
+14,Technical Interview,Social Grade – Course,
+6,Technical Interview,Social Grade – Regular Service,-0.3258
+7,Technical Interview,Social Grade – Regular Service,0.2961
+8,Technical Interview,Social Grade – Regular Service,-0.2488
+9,Technical Interview,Social Grade – Regular Service,-0.2455
+10,Technical Interview,Social Grade – Regular Service,0.0375
+11,Technical Interview,Social Grade – Regular Service,0.1105
+12,Technical Interview,Social Grade – Regular Service,-0.2960
+13,Technical Interview,Social Grade – Regular Service,0.3050
+14,Technical Interview,Social Grade – Regular Service,
+6,Tent Building,Overall Average Soc,
+7,Tent Building,Overall Average Soc,0.0475
+8,Tent Building,Overall Average Soc,0.1121
+9,Tent Building,Overall Average Soc,-0.0192
+10,Tent Building,Overall Average Soc,-0.2512
+11,Tent Building,Overall Average Soc,
+12,Tent Building,Overall Average Soc,
+13,Tent Building,Overall Average Soc,
+14,Tent Building,Overall Average Soc,
+6,Tent Building,Social Grade – Course,-0.0995
+7,Tent Building,Social Grade – Course,0.0648
+8,Tent Building,Social Grade – Course,0.0773
+9,Tent Building,Social Grade – Course,-0.2938
+10,Tent Building,Social Grade – Course,-0.2030
+11,Tent Building,Social Grade – Course,0.3908
+12,Tent Building,Social Grade – Course,
+13,Tent Building,Social Grade – Course,
+14,Tent Building,Social Grade – Course,
+6,Tent Building,Social Grade – Regular Service,-0.0830
+7,Tent Building,Social Grade – Regular Service,0.1400
+8,Tent Building,Social Grade – Regular Service,-0.3083
+9,Tent Building,Social Grade – Regular Service,0.0835
+10,Tent Building,Social Grade – Regular Service,-0.2306
+11,Tent Building,Social Grade – Regular Service,0.4858
+12,Tent Building,Social Grade – Regular Service,
+13,Tent Building,Social Grade – Regular Service,
+14,Tent Building,Social Grade – Regular Service,
+6,Water Station,Overall Average Soc,
+7,Water Station,Overall Average Soc,
+8,Water Station,Overall Average Soc,
+9,Water Station,Overall Average Soc,
+10,Water Station,Overall Average Soc,
+11,Water Station,Overall Average Soc,
+12,Water Station,Overall Average Soc,0.2857
+13,Water Station,Overall Average Soc,0.2803
+14,Water Station,Overall Average Soc,
+6,Water Station,Social Grade – Course,
+7,Water Station,Social Grade – Course,
+8,Water Station,Social Grade – Course,
+9,Water Station,Social Grade – Course,
+10,Water Station,Social Grade – Course,
+11,Water Station,Social Grade – Course,
+12,Water Station,Social Grade – Course,-0.0748
+13,Water Station,Social Grade – Course,0.4243
+14,Water Station,Social Grade – Course,-0.1757
+6,Water Station,Social Grade – Regular Service,
+7,Water Station,Social Grade – Regular Service,
+8,Water Station,Social Grade – Regular Service,
+9,Water Station,Social Grade – Regular Service,
+10,Water Station,Social Grade – Regular Service,
+11,Water Station,Social Grade – Regular Service,
+12,Water Station,Social Grade – Regular Service,0.0444
+13,Water Station,Social Grade – Regular Service,0.1235
+14,Water Station,Social Grade – Regular Service,0.5846

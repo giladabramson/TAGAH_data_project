@@ -1,0 +1,14 @@
+WEIGHTING SCHEME
+================
+
+Score -> Weight mapping:
+- Score 1.0 -> Weight 0.7
+- Score 1.0-4.0 -> Linear interpolation from 0.7 to 0.4
+- Score 4.0 -> Weight 0.4
+- Score 4.0-5.0 -> Linear interpolation from 0.4 to 0.35
+- Score 5.0 -> Weight 0.35
+- Score > 5.0 -> Weight 0.35
+- NaN/Missing -> Treated as 0 (weight 0.7)
+
+Formula:
+Weighted Average = Sum(Score * Weight) / Sum(Weight)

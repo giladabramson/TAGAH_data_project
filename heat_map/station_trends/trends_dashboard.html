@@ -1,0 +1,759 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Social Station Yearly Trends Dashboard</title>
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html, body {
+                width: 100%;
+                height: 100%;
+            }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: #2c3e50;
+                padding: 30px 20px;
+                min-height: 100vh;
+            }
+            .container {
+                max-width: 1600px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 40px 30px;
+                text-align: center;
+            }
+            .header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            }
+            .header p {
+                font-size: 1.1em;
+                opacity: 0.95;
+                font-weight: 300;
+            }
+            .content {
+                padding: 40px 30px;
+            }
+            h2 {
+                color: #667eea;
+                margin-top: 50px;
+                margin-bottom: 20px;
+                border-left: 6px solid #764ba2;
+                padding-left: 15px;
+                font-size: 1.8em;
+            }
+            .section {
+                margin-bottom: 50px;
+                background: #F8F9FA;
+                padding: 25px;
+                border-radius: 8px;
+                border-top: 4px solid #667eea;
+            }
+            .summary-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                font-size: 14px;
+                background: white;
+                border-radius: 6px;
+                overflow: hidden;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .summary-table thead {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+            .summary-table th {
+                padding: 14px;
+                text-align: left;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+            .summary-table td {
+                padding: 12px 14px;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            .summary-table tbody tr {
+                transition: background-color 0.2s ease;
+            }
+            .summary-table tbody tr:hover {
+                background-color: #f0f4ff;
+            }
+            .summary-table tbody tr:nth-child(even) {
+                background-color: #ffffff;
+            }
+            .summary-table tbody tr:nth-child(odd) {
+                background-color: #f8f9fa;
+            }
+            .plot-container {
+                margin: 30px 0;
+                padding: 20px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                border-top: 4px solid #667eea;
+            }
+            .intro {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                padding: 25px;
+                border-radius: 8px;
+                margin-bottom: 30px;
+                line-height: 1.8;
+                color: white;
+                font-size: 1.05em;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            }
+            .note {
+                background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+                padding: 20px;
+                border-left: 5px solid #f5576c;
+                margin: 20px 0;
+                border-radius: 6px;
+                font-size: 14px;
+                color: #2c3e50;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            .note ul {
+                margin: 10px 0;
+                padding-left: 25px;
+            }
+            .note li {
+                margin: 8px 0;
+                line-height: 1.6;
+            }
+            .findings {
+                background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+                padding: 30px;
+                border-radius: 8px;
+                margin: 30px 0;
+            }
+            .findings h3 {
+                color: #667eea;
+                margin-bottom: 15px;
+                font-size: 1.3em;
+            }
+            .findings ul {
+                padding-left: 25px;
+            }
+            .findings li {
+                margin: 12px 0;
+                line-height: 1.7;
+                color: #2c3e50;
+            }
+            .footer {
+                background: #f8f9fa;
+                padding: 20px 30px;
+                text-align: center;
+                border-top: 1px solid #e0e0e0;
+                color: #666;
+                font-size: 0.9em;
+            }
+            .stat-box {
+                display: inline-block;
+                background: white;
+                padding: 15px 25px;
+                margin: 5px;
+                border-radius: 6px;
+                border-left: 4px solid #667eea;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .stat-value {
+                font-weight: bold;
+                font-size: 1.3em;
+                color: #667eea;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>📊 Social Station Trends Analysis</h1>
+                <p>Interactive dashboard tracking correlation improvements across teams (years 6–14)</p>
+            </div>
+            
+            <div class="content">
+                <div class="intro">
+                    <strong>📌 Overview:</strong> This dashboard visualizes how social exam stations' predictive power
+                    for sociometric performance has evolved over time. Explore the trends, heatmaps, and 
+                    statistical summaries to identify which stations are becoming better evaluators of social competence.
+                </div>
+
+<h2>📋 Summary: Station-Target Correlation Changes</h2>
+<p><strong>Sorted by largest improvements.</strong> <em>Trend Slope</em> shows the linear regression coefficient—positive values indicate improving predictive power over years.</p>
+<div class='section'>
+<table border="1" class="dataframe summary-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Station</th>
+      <th>Target</th>
+      <th>Earliest Team</th>
+      <th>Earliest Corr</th>
+      <th>Latest Team</th>
+      <th>Latest Corr</th>
+      <th>Change</th>
+      <th>Trend Slope</th>
+      <th>Obs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Lecture</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>-0.3349</td>
+      <td>14</td>
+      <td>0.4145</td>
+      <td>0.7494</td>
+      <td>0.0472</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Technical Interview</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.5439</td>
+      <td>13</td>
+      <td>0.1568</td>
+      <td>0.7007</td>
+      <td>0.0579</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Technical Interview</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>-0.3258</td>
+      <td>13</td>
+      <td>0.3050</td>
+      <td>0.6308</td>
+      <td>0.0335</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Lecture</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.3359</td>
+      <td>14</td>
+      <td>0.2437</td>
+      <td>0.5796</td>
+      <td>0.0212</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Tent Building</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>-0.0830</td>
+      <td>11</td>
+      <td>0.4858</td>
+      <td>0.5688</td>
+      <td>0.0607</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Water Station</td>
+      <td>Social Grade – Regular Service</td>
+      <td>12</td>
+      <td>0.0444</td>
+      <td>14</td>
+      <td>0.5846</td>
+      <td>0.5402</td>
+      <td>0.2701</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Tent Building</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.0995</td>
+      <td>11</td>
+      <td>0.3908</td>
+      <td>0.4903</td>
+      <td>0.0365</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Sociometric</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>-0.2728</td>
+      <td>14</td>
+      <td>0.1594</td>
+      <td>0.4322</td>
+      <td>0.0113</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Sociometric</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.3359</td>
+      <td>14</td>
+      <td>0.0512</td>
+      <td>0.3871</td>
+      <td>0.0229</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>All Stations Avg</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>-0.0124</td>
+      <td>14</td>
+      <td>0.3654</td>
+      <td>0.3778</td>
+      <td>0.0618</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>ObjectBuilding</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.0545</td>
+      <td>14</td>
+      <td>0.4247</td>
+      <td>0.3702</td>
+      <td>0.0332</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Group Discussion</td>
+      <td>Overall Average Soc</td>
+      <td>12</td>
+      <td>-0.0961</td>
+      <td>13</td>
+      <td>0.2227</td>
+      <td>0.3188</td>
+      <td>0.3189</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>ObjectBuilding</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.0971</td>
+      <td>14</td>
+      <td>0.2100</td>
+      <td>0.3071</td>
+      <td>0.0536</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>ObjectBuilding</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.5845</td>
+      <td>13</td>
+      <td>-0.3014</td>
+      <td>0.2831</td>
+      <td>0.0356</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Group Discussion</td>
+      <td>Social Grade – Regular Service</td>
+      <td>11</td>
+      <td>-0.2008</td>
+      <td>14</td>
+      <td>0.0550</td>
+      <td>0.2558</td>
+      <td>0.0960</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>All Stations Avg</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.2130</td>
+      <td>14</td>
+      <td>0.0026</td>
+      <td>0.2156</td>
+      <td>0.0364</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (lower harness)</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.0980</td>
+      <td>14</td>
+      <td>0.0819</td>
+      <td>0.1799</td>
+      <td>0.0231</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (upper harness)</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.1602</td>
+      <td>13</td>
+      <td>-0.0197</td>
+      <td>0.1405</td>
+      <td>-0.0146</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Prusik Climbing &amp; Knot Passing</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>-0.0311</td>
+      <td>14</td>
+      <td>0.0819</td>
+      <td>0.1130</td>
+      <td>-0.0010</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Sociometric</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>0.1583</td>
+      <td>13</td>
+      <td>0.2394</td>
+      <td>0.0811</td>
+      <td>0.0189</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (lower harness)</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.0653</td>
+      <td>13</td>
+      <td>-0.0501</td>
+      <td>0.0152</td>
+      <td>-0.0598</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (upper harness)</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>0.0856</td>
+      <td>14</td>
+      <td>0.0819</td>
+      <td>-0.0037</td>
+      <td>0.0139</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Water Station</td>
+      <td>Overall Average Soc</td>
+      <td>12</td>
+      <td>0.2857</td>
+      <td>13</td>
+      <td>0.2803</td>
+      <td>-0.0054</td>
+      <td>-0.0055</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>Water Station</td>
+      <td>Social Grade – Course</td>
+      <td>12</td>
+      <td>-0.0748</td>
+      <td>14</td>
+      <td>-0.1757</td>
+      <td>-0.1009</td>
+      <td>-0.0505</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Personal Interview</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.2560</td>
+      <td>13</td>
+      <td>-0.3640</td>
+      <td>-0.1080</td>
+      <td>-0.0462</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Lecture</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.0471</td>
+      <td>13</td>
+      <td>-0.1655</td>
+      <td>-0.1184</td>
+      <td>0.0160</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Personal Interview</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>0.4075</td>
+      <td>13</td>
+      <td>0.2695</td>
+      <td>-0.1380</td>
+      <td>-0.0427</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Lower-body Rappelling &amp; Locking</td>
+      <td>Social Grade – Course</td>
+      <td>6</td>
+      <td>0.2612</td>
+      <td>14</td>
+      <td>0.0819</td>
+      <td>-0.1793</td>
+      <td>0.0223</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Prusik Climbing &amp; Knot Passing</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.1551</td>
+      <td>14</td>
+      <td>-0.0277</td>
+      <td>-0.1828</td>
+      <td>0.0182</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>All Stations Avg</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>0.0525</td>
+      <td>13</td>
+      <td>-0.1710</td>
+      <td>-0.2235</td>
+      <td>-0.0243</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Personal Interview</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.2449</td>
+      <td>13</td>
+      <td>0.0180</td>
+      <td>-0.2269</td>
+      <td>-0.0341</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>Technical Interview</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>0.6367</td>
+      <td>13</td>
+      <td>0.3812</td>
+      <td>-0.2555</td>
+      <td>-0.0139</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Tent Building</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>0.0475</td>
+      <td>10</td>
+      <td>-0.2512</td>
+      <td>-0.2987</td>
+      <td>-0.1027</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Lower-body Rappelling &amp; Locking</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.2717</td>
+      <td>14</td>
+      <td>-0.0277</td>
+      <td>-0.2994</td>
+      <td>-0.0074</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (upper harness)</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.2741</td>
+      <td>14</td>
+      <td>-0.0277</td>
+      <td>-0.3018</td>
+      <td>0.0128</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Knot Passing while Rappelling (lower harness)</td>
+      <td>Social Grade – Regular Service</td>
+      <td>6</td>
+      <td>0.2766</td>
+      <td>14</td>
+      <td>-0.0277</td>
+      <td>-0.3043</td>
+      <td>0.0253</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Lower-body Rappelling &amp; Locking</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>-0.0480</td>
+      <td>13</td>
+      <td>-0.4530</td>
+      <td>-0.4050</td>
+      <td>-0.0170</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Group Discussion</td>
+      <td>Social Grade – Course</td>
+      <td>11</td>
+      <td>0.0328</td>
+      <td>14</td>
+      <td>-0.4224</td>
+      <td>-0.4552</td>
+      <td>-0.1064</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Prusik Climbing &amp; Knot Passing</td>
+      <td>Overall Average Soc</td>
+      <td>7</td>
+      <td>0.3457</td>
+      <td>13</td>
+      <td>-0.2927</td>
+      <td>-0.6384</td>
+      <td>-0.0511</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+            <div class="note">
+                <strong>📖 Column Definitions:</strong>
+                <ul>
+                    <li><strong>Earliest/Latest Corr:</strong> Pearson correlation coefficient in first/last available team</li>
+                    <li><strong>Change:</strong> Absolute difference (latest − earliest); <span style="color:#2ecc71">green = improving</span></li>
+                    <li><strong>Trend Slope:</strong> Linear fit coefficient across all years (higher = steeper improvement)</li>
+                    <li><strong>Obs:</strong> Count of teams with data for this station-target combination</li>
+                </ul>
+            </div>
+    
+<h2>📈 Average Across All Stations</h2>
+<p>This visualization shows the <strong>aggregate performance</strong> of all stations combined, revealing the overall trend in sociometric prediction quality.</p>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="avg-plot" class="plotly-graph-div" style="height:450px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("avg-plot")) {                    Plotly.newPlot(                        "avg-plot",                        [{"fill":"tozeroy","fillcolor":"#FF6B9D","hovertemplate":"\u003cb\u003eOverall Average Soc\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF6B9D","width":3},"marker":{"line":{"color":"white","width":2},"size":10,"symbol":"circle"},"mode":"lines+markers","name":"Overall Average Soc","opacity":0.3,"showlegend":false,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"4XoUrkfhqj8Ab4EExY\u002fJPyNKe4MvTNa\u002fMuauJeSDxj9uowG8BRKkPxfZzvdT48W\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"fill":"tozeroy","fillcolor":"#4ECDC4","hovertemplate":"\u003cb\u003eSocial Grade \u2013 Course\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4ECDC4","width":3},"marker":{"line":{"color":"white","width":2},"size":10,"symbol":"circle"},"mode":"lines+markers","name":"Social Grade \u2013 Course","opacity":0.3,"showlegend":false,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"3SQGgZVDy7+gGi\u002fdJAaxv1r1udqK\u002fc0\u002f5j+k374O4r9os+pztRXLPxNhw9MrZbk\u002fkKD4Meautb8xCKwcWmTXP5T2Bl+YTGU\u002f"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tozeroy","fillcolor":"#44AF69","hovertemplate":"\u003cb\u003eSocial Grade \u2013 Regular Service\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#44AF69","width":3},"marker":{"line":{"color":"white","width":2},"size":10,"symbol":"circle"},"mode":"lines+markers","name":"Social Grade \u2013 Regular Service","opacity":0.3,"showlegend":false,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"E2HD0ytlib+BBMWPMXfFvzLmriXkg86\u002fVp+rrdhf3r9eS8gHPZvZPxueXinLEOE\u002fRIts5\u002fupsb\u002fFILByaJG9P21Wfa62Ytc\u002f"},"type":"scatter","xaxis":"x3","yaxis":"y3"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.25333333333333335],"title":{"text":"\u003cb\u003eTeam\u003c\u002fb\u003e"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999","title":{"text":"\u003cb\u003eCorrelation\u003c\u002fb\u003e"}},"xaxis2":{"anchor":"y2","domain":[0.37333333333333335,0.6266666666666667],"title":{"text":"\u003cb\u003eTeam\u003c\u002fb\u003e"}},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999"},"xaxis3":{"anchor":"y3","domain":[0.7466666666666667,1.0],"title":{"text":"\u003cb\u003eTeam\u003c\u002fb\u003e"}},"yaxis3":{"anchor":"x3","domain":[0.0,1.0],"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"\u003cb\u003eOverall Average Soc\u003c\u002fb\u003e","x":0.12666666666666668,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u003cb\u003eSocial Grade \u2013 Course\u003c\u002fb\u003e","x":0.5,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u003cb\u003eSocial Grade \u2013 Regular Service\u003c\u002fb\u003e","x":0.8733333333333333,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"},{"line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x2 domain","y0":0,"y1":0,"yref":"y2"},{"line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x3 domain","y0":0,"y1":0,"yref":"y3"}],"title":{"text":"\u003cb\u003eAverage Station Performance Across All Stations\u003c\u002fb\u003e"},"font":{"family":"Arial, sans-serif","size":11},"height":450,"plot_bgcolor":"#F8F9FA","paper_bgcolor":"white","showlegend":false},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<h2>🎯 Detailed Station Trend Lines</h2>
+<p>Each graph shows all individual stations plus the overall average (thick pink line with diamonds). Hover over lines to see exact correlation values.</p>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="plot-overall_average_soc" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plot-overall_average_soc")) {                    Plotly.newPlot(                        "plot-overall_average_soc",                        [{"hovertemplate":"\u003cb\u003eSociometric\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF6B6B","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Sociometric","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"bHh6pSxDxD\u002fdtYR80LPJPz81XrpJDMq\u002fJzEIrBxa0L+FfNCzWfXJP4bJVMGopM4\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePersonal Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4ECDC4","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Personal Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"\u002fKnx0k1i0L\u002fgnBGlvcHXP8dLN4lBYN2\u002f9+RhodY0xz+q8dJNYhDQv7Kd76fGS9e\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLecture\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FFE66D","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lecture","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"zH9Iv30dqL+MSuoENBHWv4qO5PIf0tO\u002f9GxWfa621r9hMlUwKqlzv8l2vp8aL8W\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTent Building\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#95E1D3","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Tent Building","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCg=="},"y":{"dtype":"f8","bdata":"UrgehetRqD+KsOHplbK8P2EyVTAqqZO\u002fMlUwKqkT0L8="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eObjectBuilding\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#C7CEEA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"ObjectBuilding","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"TmIQWDm04r9y+Q\u002fpt6\u002fLv+CcEaW9wc8\u002fHhZqTfOOy7+yne+nxkunP+7rwDkjStO\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eWater Station\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF8C42","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Water Station","opacity":0.7,"x":{"dtype":"i1","bdata":"DA0="},"y":{"dtype":"f8","bdata":"m+Ydp+hI0j84Z0Rpb\u002fDRPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eGroup Discussion\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#B19CD9","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Group Discussion","opacity":0.7,"x":{"dtype":"i1","bdata":"DA0="},"y":{"dtype":"f8","bdata":"C0YldQKauL+M22gAb4HMPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTechnical Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#87CEEB","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Technical Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"Vp+rrdhf5D9sCfmgZ7PWv30\u002fNV66Sby\u002ffoy5awn52D+\u002ffR04Z0TRv4QNT6+UZdg\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLower-body Rappelling & Locking\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F08080","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lower-body Rappelling & Locking","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"+n5qvHSTqL9y+Q\u002fpt6\u002fTP6AaL90kBtG\u002f1XjpJjEI1D8FNBE2PL3gP8uhRbbz\u002fdy\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePrusik Climbing & Knot Passing\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#20B2AA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Prusik Climbing & Knot Passing","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"coqO5PIf1j9KDAIrhxbVP\u002fH0SlmGON6\u002f2PD0SlmG2D8pXI\u002fC9SjUP0GC4seYu9K\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (lower harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#DDA0DD","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (lower harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"1sVtNIC3sL\u002f8GHPXEvLlP+Y\u002fpN++Drw\u002fLUMc6+I2Wj8s1JrmHafAv7snDwu1pqm\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (upper harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F0E68C","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (upper harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"jNtoAG+BxL\u002fx9EpZhji2P\u002fwYc9cS8sk\u002fTYQNT6+U3T851sVtNIDPv7G\u002f7J48LJS\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eALL STATIONS AVG\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF1493","dash":"solid","width":4},"marker":{"size":10,"symbol":"diamond"},"mode":"lines+markers","name":"ALL STATIONS AVG","x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":{"dtype":"f8","bdata":"4XoUrkfhqj8Ab4EExY\u002fJPyNKe4MvTNa\u002fMuauJeSDxj9uowG8BRKkPxfZzvdT48W\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eOverall Average Soc\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eCorrelation Trends Across Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"yaxis":{"title":{"text":"\u003cb\u003ePearson Correlation\u003c\u002fb\u003e"},"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999"},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"},"zeroline":false},"font":{"family":"Arial, sans-serif","size":11},"legend":{"orientation":"v","yanchor":"top","y":0.99,"xanchor":"left","x":0.01,"bgcolor":"rgba(255,255,255,0.8)","bordercolor":"#999","borderwidth":1},"hovermode":"x unified","height":550,"plot_bgcolor":"#F8F9FA","paper_bgcolor":"white","shapes":[{"layer":"below","line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}]},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="plot-social_grade__course" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plot-social_grade__course")) {                    Plotly.newPlot(                        "plot-social_grade__course",                        [{"hovertemplate":"\u003cb\u003eSociometric\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF6B6B","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Sociometric","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"Vn2utmJ\u002f1b+z6nO1FfvXP+7rwDkjSsM\u002fIEHxY8xd278p7Q2+MJnCPylcj8L1KKy\u002f7zhFR3L5v7+ZKhiV1AnYPy1DHOviNqo\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePersonal Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4ECDC4","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Personal Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0="},"y":{"dtype":"f8","bdata":"FK5H4XoU2j8AAAAAAAAAADqSy39Iv80\u002fGXPXEvJB3799rrZif9njP8HKoUW288W\u002ff2q8dJMY4L9zaJHtfD\u002fRPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLecture\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FFE66D","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lecture","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"Vn2utmJ\u002f1b+OBvAWSFDMPw3gLZCg+ME\u002fmggbnl4py7\u002flYaHWNO+ovwRWDi2yndM\u002fJ8KGp1fKsj8nMQisHFrQv2+BBMWPMc8\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTent Building\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#95E1D3","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Tent Building","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoL"},"y":{"dtype":"f8","bdata":"Rrbz\u002fdR4ub+C4seYu5awP7UV+8vuybM\u002fryXkg57N0r+WQ4ts5\u002fvJvxe30QDeAtk\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eObjectBuilding\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#C7CEEA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"ObjectBuilding","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"swxxrIvbuL8AAAAAAADAv6JFtvP91Ni\u002f\u002fmX35GGhtr8AAAAAAAAAAISezarP1ba\u002fE2HD0ytleT88vVKWIY7RP+F6FK5H4co\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eWater Station\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF8C42","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Water Station","opacity":0.7,"x":{"dtype":"i1","bdata":"DA0O"},"y":{"dtype":"f8","bdata":"EqW9wRcms7\u002fWVuwvuyfbPyEf9GxWfca\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eGroup Discussion\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#B19CD9","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Group Discussion","opacity":0.7,"x":{"dtype":"i1","bdata":"CwwNDg=="},"y":{"dtype":"f8","bdata":"CRueXinLoD+Uh4Va07zDv\u002fJBz2bV58I\u002fRiV1ApoI278="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTechnical Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#87CEEB","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Technical Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0="},"y":{"dtype":"f8","bdata":"umsJ+aBn4b8AAAAAAAAAAN9PjZduEsM\u002fhjjWxW003L9OYhBYObS4P9cS8kHPZsW\u002f8BZIUPwYsz9uowG8BRLEPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLower-body Rappelling & Locking\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F08080","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lower-body Rappelling & Locking","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"1sVtNIC30D\u002fxY8xdS8jfv33Qs1n1uao\u002f0m9fB84Z0b9DrWnecYrgP8IXJlMFo6K\u002f\u002fKnx0k1icD8730+Nl27CP7raiv1l97Q\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePrusik Climbing & Knot Passing\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#20B2AA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Prusik Climbing & Knot Passing","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"m1Wfq63Yn78AAAAAAAAAAB3J5T+k39Y\u002frWnecYqOxD9wXwfOGVGqvynLEMe6uMW\u002fD5wzorQ3qL+Nl24Sg8DKP7raiv1l97Q\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (lower harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#DDA0DD","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (lower harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"SgwCK4cWub9yio7k8h\u002favyzUmuYdp8g\u002f8rBQa5p3vL\u002f+ZffkYaHGv\u002f5D+u3rwLk\u002foWez6nO1tT+dgCbChqfHv7raiv1l97Q\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (upper harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F0E68C","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (upper harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"J6CJsOHptT9\u002f2T15WKjZv4xK6gQ0EbY\u002frrZif9k9wT8AAAAAAAAAgC9uowG8Bco\u002fVTAqqRPQxD+3Yn\u002fZPXnIv7raiv1l97Q\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eALL STATIONS AVG\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF1493","dash":"solid","width":4},"marker":{"size":10,"symbol":"diamond"},"mode":"lines+markers","name":"ALL STATIONS AVG","x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"3SQGgZVDy7+gGi\u002fdJAaxv1r1udqK\u002fc0\u002f5j+k374O4r9os+pztRXLPxNhw9MrZbk\u002fkKD4Meautb8xCKwcWmTXP5T2Bl+YTGU\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eSocial Grade \u2013 Course\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eCorrelation Trends Across Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"yaxis":{"title":{"text":"\u003cb\u003ePearson Correlation\u003c\u002fb\u003e"},"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999"},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"},"zeroline":false},"font":{"family":"Arial, sans-serif","size":11},"legend":{"orientation":"v","yanchor":"top","y":0.99,"xanchor":"left","x":0.01,"bgcolor":"rgba(255,255,255,0.8)","bordercolor":"#999","borderwidth":1},"hovermode":"x unified","height":550,"plot_bgcolor":"#F8F9FA","paper_bgcolor":"white","shapes":[{"layer":"below","line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}]},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="plot-social_grade__regular_service" class="plotly-graph-div" style="height:550px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plot-social_grade__regular_service")) {                    Plotly.newPlot(                        "plot-social_grade__regular_service",                        [{"hovertemplate":"\u003cb\u003eSociometric\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF6B6B","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Sociometric","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"vVKWIY510b8KaCJseHrRP5f\u002fkH77OqC\u002fYhBYObTI0r+5jQbwFkigv2x4eqUsQ9Q\u002fbxKDwMqhzb\u002fA7J48LNTCv0i\u002ffR04Z8Q\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePersonal Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4ECDC4","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Personal Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0="},"y":{"dtype":"f8","bdata":"1CtlGeJYzz\u002fKVMGopE7Uv8dLN4lBYOE\u002ft9EA3gIJ2r\u002fZX3ZPHhbeP6pgVFInoMm\u002f7uvAOSNK078730+Nl26SPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLecture\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FFE66D","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lecture","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"rIvbaABv1b+0WfW52oq9PwfwFkhQ\u002fMC\u002fmEwVjErq1L\u002fwp8ZLN4nBP4SezarP1c4\u002f6SYxCKwcqr8oDwu1pnnHv7pJDAIrh9o\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTent Building\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#95E1D3","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Tent Building","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoL"},"y":{"dtype":"f8","bdata":"c2iR7Xw\u002ftb\u002fsUbgehevBP9DVVuwvu9O\u002fx0s3iUFgtT+jkjoBTYTNvyxlGeJYF98\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eObjectBuilding\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#C7CEEA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"ObjectBuilding","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"gZVDi2znqz9iEFg5tMjiv8IXJlMFo8q\u002f001iEFg5tL81XrpJDALXP\u002fH0SlmGOKa\u002f9P3UeOkmyb80gLdAguLbv+cdp+hILts\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eWater Station\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF8C42","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Water Station","opacity":0.7,"x":{"dtype":"i1","bdata":"DA0O"},"y":{"dtype":"f8","bdata":"QYLix5i7pj8EVg4tsp2\u002fPzC7Jw8LteI\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eGroup Discussion\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#B19CD9","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Group Discussion","opacity":0.7,"x":{"dtype":"i1","bdata":"CwwNDg=="},"y":{"dtype":"f8","bdata":"3bWEfNCzyb9os+pztRXTP\u002fW52or9Zd8\u002fKVyPwvUorD8="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eTechnical Interview\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#87CEEB","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Technical Interview","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0="},"y":{"dtype":"f8","bdata":"7lpCPujZ1L9PHhZqTfPSP5tVn6ut2M+\u002fBoGVQ4tsz78zMzMzMzOjP30\u002fNV66Sbw\u002fi2zn+6nx0r+F61G4HoXTPw=="},"type":"scatter"},{"hovertemplate":"\u003cb\u003eLower-body Rappelling & Locking\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F08080","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Lower-body Rappelling & Locking","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"T6+UZYhj0T\u002fcaABvgQTdvxniWBe30cC\u002fpb3BFyZT1b9O0ZFc\u002fkPmP1g5tMh2vuE\u002fhjjWxW000L8wuycPC7Xav6+UZYhjXZy\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003ePrusik Climbing & Knot Passing\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#20B2AA","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Prusik Climbing & Knot Passing","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"XwfOGVHawz+\u002fDpwzorSnv1pkO99Pjbe\u002fEoPAyqFF1r8tsp3vp8bXPxsN4C2QoLg\u002fJlMFo5I6wb\u002fTTWIQWDncP6+UZYhjXZy\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (lower harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#DDA0DD","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (lower harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"3bWEfNCz0T+mm8QgsHLUvy2yne+nxsu\u002fxyk6kst\u002fwL\u002fc14FzRpTGv77BFyZTBd8\u002fzczMzMzM1D9TliGOdXGbP6+UZYhjXZy\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eKnot Passing while Rappelling (upper harness)\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#F0E68C","width":2},"marker":{"size":5},"mode":"lines+markers","name":"Knot Passing while Rappelling (upper harness)","opacity":0.7,"x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"tFn1udqK0T8BTYQNT6\u002fcv5Axdy0hH9S\u002fEoPAyqFF1j9yio7k8h\u002fCvyegibDh6dE\u002fAAAAAAAAAIAwKqkT0ESYP6+UZYhjXZy\u002f"},"type":"scatter"},{"hovertemplate":"\u003cb\u003eALL STATIONS AVG\u003c\u002fb\u003e\u003cbr\u003eTeam: %{x}\u003cbr\u003eCorrelation: %{y:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#FF1493","dash":"solid","width":4},"marker":{"size":10,"symbol":"diamond"},"mode":"lines+markers","name":"ALL STATIONS AVG","x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":{"dtype":"f8","bdata":"E2HD0ytlib+BBMWPMXfFvzLmriXkg86\u002fVp+rrdhf3r9eS8gHPZvZPxueXinLEOE\u002fRIts5\u002fupsb\u002fFILByaJG9P21Wfa62Ytc\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eSocial Grade \u2013 Regular Service\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eCorrelation Trends Across Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"yaxis":{"title":{"text":"\u003cb\u003ePearson Correlation\u003c\u002fb\u003e"},"range":[-1.1,1.1],"zeroline":true,"zerolinewidth":2,"zerolinecolor":"#999"},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"},"zeroline":false},"font":{"family":"Arial, sans-serif","size":11},"legend":{"orientation":"v","yanchor":"top","y":0.99,"xanchor":"left","x":0.01,"bgcolor":"rgba(255,255,255,0.8)","bordercolor":"#999","borderwidth":1},"hovermode":"x unified","height":550,"plot_bgcolor":"#F8F9FA","paper_bgcolor":"white","shapes":[{"layer":"below","line":{"color":"#999","dash":"dot"},"opacity":0.5,"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}]},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<h2>🔥 Correlation Heatmaps</h2>
+<p><strong>Red cells</strong> = positive correlation (station predicts target well) | <strong>Blue cells</strong> = negative correlation | <strong>White cells</strong> = no data for that combination.</p>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="heatmap-overall_average_soc" class="plotly-graph-div" style="height:700px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("heatmap-overall_average_soc")) {                    Plotly.newPlot(                        "heatmap-overall_average_soc",                        [{"colorbar":{"len":0.7,"thickness":20,"title":{"text":"\u003cb\u003eCorrelation\u003c\u002fb\u003e"}},"colorscale":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"hovertemplate":"\u003cb\u003eStation:\u003c\u002fb\u003e %{y}\u003cbr\u003e\u003cb\u003eTeam:\u003c\u002fb\u003e %{x}\u003cbr\u003e\u003cb\u003eCorrelation:\u003c\u002fb\u003e %{z:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","text":{"dtype":"f8","bdata":"001iEFg5xD\u002fufD81XrrJP+kmMQisHMq\u002f\u002fKnx0k1i0L+WQ4ts5\u002fvJP2Q730+Nl84\u002f\u002fKnx0k1i0L9YObTIdr7XP8dLN4lBYN2\u002fXrpJDAIrxz+q8dJNYhDQv7Kd76fGS9e\u002fqvHSTWIQqL8UrkfhehTWv9ejcD0K19O\u002fuB6F61G41r97FK5H4Xp0v3Noke18P8W\u002f+n5qvHSTqD956SYxCKy8P9v5fmq8dJO\u002fqvHSTWIQ0L8AAAAAAAD4fwAAAAAAAPh\u002f46WbxCCw4r\u002fZzvdT46XLv1g5tMh2vs8\u002fhetRuB6Fy79aZDvfT42nP90kBoGVQ9O\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H\u002fn+6nx0k3SP+xRuB6F69E\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H\u002f6fmq8dJO4vyUGgZVDi8w\u002f\u002fKnx0k1i5D+4HoXrUbjWvylcj8L1KLy\u002f9ihcj8L12D9I4XoUrkfRv\u002fyp8dJNYtg\u002f+n5qvHSTqL+DwMqhRbbTP6AaL90kBtG\u002f1XjpJjEI1D8j2\u002fl+arzgP8uhRbbz\u002fdy\u002fvp8aL90k1j8fhetRuB7VP2iR7Xw\u002fNd6\u002fUI2XbhKD2D8pXI\u002fC9SjUP42XbhKDwNK\u002fpHA9CtejsL\u002fByqFFtvPlPylcj8L1KLw\u002f\u002fKnx0k1iYD+kcD0K16PAv5qZmZmZmam\u002fexSuR+F6xL8Sg8DKoUW2P5ZDi2zn+8k\u002fxSCwcmiR3T+wcmiR7XzPv3sUrkfhepS\u002fObTIdr6fqj+amZmZmZnJPxKDwMqhRda\u002fukkMAiuHxj8rhxbZzvejPxfZzvdT48W\u002f","shape":"13, 6"},"textfont":{"color":"black","size":11},"texttemplate":"%{text:.3f}","x":{"dtype":"i1","bdata":"BwgJCgwN"},"y":["Sociometric","Personal Interview","Lecture","Tent Building","ObjectBuilding","Water Station","Group Discussion","Technical Interview","Lower-body Rappelling & Locking","Prusik Climbing & Knot Passing","Knot Passing while Rappelling (lower harness)","Knot Passing while Rappelling (upper harness)","All Stations Avg"],"z":{"dtype":"f8","bdata":"bHh6pSxDxD\u002fdtYR80LPJPz81XrpJDMq\u002fJzEIrBxa0L+FfNCzWfXJP4bJVMGopM4\u002f\u002fKnx0k1i0L\u002fgnBGlvcHXP8dLN4lBYN2\u002f9+RhodY0xz+q8dJNYhDQv7Kd76fGS9e\u002fzH9Iv30dqL+MSuoENBHWv4qO5PIf0tO\u002f9GxWfa621r9hMlUwKqlzv8l2vp8aL8W\u002fUrgehetRqD+KsOHplbK8P2EyVTAqqZO\u002fMlUwKqkT0L8AAAAAAAD4fwAAAAAAAPh\u002fTmIQWDm04r9y+Q\u002fpt6\u002fLv+CcEaW9wc8\u002fHhZqTfOOy7+yne+nxkunP+7rwDkjStO\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H+b5h2n6EjSPzhnRGlv8NE\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8LRiV1Apq4v4zbaABvgcw\u002fVp+rrdhf5D9sCfmgZ7PWv30\u002fNV66Sby\u002ffoy5awn52D+\u002ffR04Z0TRv4QNT6+UZdg\u002f+n5qvHSTqL9y+Q\u002fpt6\u002fTP6AaL90kBtG\u002f1XjpJjEI1D8FNBE2PL3gP8uhRbbz\u002fdy\u002fcoqO5PIf1j9KDAIrhxbVP\u002fH0SlmGON6\u002f2PD0SlmG2D8pXI\u002fC9SjUP0GC4seYu9K\u002f1sVtNIC3sL\u002f8GHPXEvLlP+Y\u002fpN++Drw\u002fLUMc6+I2Wj8s1JrmHafAv7snDwu1pqm\u002fjNtoAG+BxL\u002fx9EpZhji2P\u002fwYc9cS8sk\u002fTYQNT6+U3T851sVtNIDPv7G\u002f7J48LJS\u002f4XoUrkfhqj8Ab4EExY\u002fJPyNKe4MvTNa\u002fMuauJeSDxj9uowG8BRKkPxfZzvdT48W\u002f","shape":"13, 6"},"zmax":1,"zmid":0,"zmin":-1,"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eOverall Average Soc\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eHeatmap: All Stations vs Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"font":{"family":"Arial, sans-serif","size":11},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"}},"yaxis":{"title":{"text":"\u003cb\u003eStation\u003c\u002fb\u003e"}},"height":700,"plot_bgcolor":"white","paper_bgcolor":"white"},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="heatmap-social_grade__course" class="plotly-graph-div" style="height:700px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("heatmap-social_grade__course")) {                    Plotly.newPlot(                        "heatmap-social_grade__course",                        [{"colorbar":{"len":0.7,"thickness":20,"title":{"text":"\u003cb\u003eCorrelation\u003c\u002fb\u003e"}},"colorscale":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"hovertemplate":"\u003cb\u003eStation:\u003c\u002fb\u003e %{y}\u003cbr\u003e\u003cb\u003eTeam:\u003c\u002fb\u003e %{x}\u003cbr\u003e\u003cb\u003eCorrelation:\u003c\u002fb\u003e %{z:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","text":{"dtype":"f8","bdata":"Gy\u002fdJAaB1b8AAAAAAADYP4cW2c73U8M\u002fMQisHFpk27+PwvUoXI\u002fCPylcj8L1KKy\u002fAAAAAAAAwL+q8dJNYhDYP+kmMQisHKo\u002f6SYxCKwc2j8AAAAAAAAAABkEVg4tss0\u002fCKwcWmQ737\u002fXo3A9CtfjP2q8dJMYBMa\u002ff2q8dJMY4L9I4XoUrkfRPwAAAAAAAPh\u002fGy\u002fdJAaB1b99PzVeuknMP+xRuB6F68E\u002fiUFg5dAiy79KDAIrhxapvy\u002fdJAaBldM\u002f46WbxCCwsj\u002f8qfHSTWLQvwisHFpkO88\u002fmpmZmZmZub+kcD0K16OwP4PAyqFFtrM\u002fN4lBYOXQ0r+WQ4ts5\u002fvJv6AaL90kBtk\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fokW28\u002f3UuL8AAAAAAADAv6JFtvP91Ni\u002fukkMAiuHtr8AAAAAAAAAAGIQWDm0yLa\u002f+n5qvHSTeD\u002fwp8ZLN4nRP+F6FK5H4co\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fMzMzMzMzs7+JQWDl0CLbP7pJDAIrh8a\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f0w3iUFg5aA\u002fg8DKoUW2w7+LbOf7qfHCPzVeukkMAtu\u002fnMQgsHJo4b8AAAAAAAAAAN9PjZduEsM\u002f001iEFg53L\u002f6fmq8dJO4P8dLN4lBYMW\u002fMzMzMzMzsz9\u002farx0kxjEPwAAAAAAAPh\u002fTmIQWDm00D8CK4cW2c7fvzm0yHa+n6o\u002fSgwCK4cW0b8lBoGVQ4vgPzvfT42XbqK\u002f\u002fKnx0k1icD8730+Nl27CP8uhRbbz\u002fbQ\u002fWDm0yHa+n78AAAAAAAAAAAwCK4cW2dY\u002fz\u002fdT46WbxD\u002fpJjEIrByqv8P1KFyPwsW\u002fqvHSTWIQqL+Nl24Sg8DKP8uhRbbz\u002fbQ\u002fSgwCK4cWub\u002fpJjEIrBzav05iEFg5tMg\u002f0SLb+X5qvL8OLbKd76fGv0Jg5dAi27k\u002fw\u002fUoXI\u002fCtT+uR+F6FK7Hv8uhRbbz\u002fbQ\u002farx0kxgEtj9Ei2zn+6nZv2q8dJMYBLY\u002fSOF6FK5HwT8AAAAAAAAAAJZDi2zn+8k\u002fd76fGi\u002fdxD+mm8QgsHLIv8uhRbbz\u002fbQ\u002f3SQGgZVDy79MN4lBYOWwv8HKoUW2880\u002fPzVeukkM4r+JQWDl0CLLP\u002fLSTWIQWLk\u002fw\u002fUoXI\u002fCtb8GgZVDi2zXP\u002fp+arx0k2g\u002f","shape":"13, 9"},"textfont":{"color":"black","size":11},"texttemplate":"%{text:.3f}","x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":["Sociometric","Personal Interview","Lecture","Tent Building","ObjectBuilding","Water Station","Group Discussion","Technical Interview","Lower-body Rappelling & Locking","Prusik Climbing & Knot Passing","Knot Passing while Rappelling (lower harness)","Knot Passing while Rappelling (upper harness)","All Stations Avg"],"z":{"dtype":"f8","bdata":"Vn2utmJ\u002f1b+z6nO1FfvXP+7rwDkjSsM\u002fIEHxY8xd278p7Q2+MJnCPylcj8L1KKy\u002f7zhFR3L5v7+ZKhiV1AnYPy1DHOviNqo\u002fFK5H4XoU2j8AAAAAAAAAADqSy39Iv80\u002fGXPXEvJB3799rrZif9njP8HKoUW288W\u002ff2q8dJMY4L9zaJHtfD\u002fRPwAAAAAAAPh\u002fVn2utmJ\u002f1b+OBvAWSFDMPw3gLZCg+ME\u002fmggbnl4py7\u002flYaHWNO+ovwRWDi2yndM\u002fJ8KGp1fKsj8nMQisHFrQv2+BBMWPMc8\u002fRrbz\u002fdR4ub+C4seYu5awP7UV+8vuybM\u002fryXkg57N0r+WQ4ts5\u002fvJvxe30QDeAtk\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fswxxrIvbuL8AAAAAAADAv6JFtvP91Ni\u002f\u002fmX35GGhtr8AAAAAAAAAAISezarP1ba\u002fE2HD0ytleT88vVKWIY7RP+F6FK5H4co\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fEqW9wRcms7\u002fWVuwvuyfbPyEf9GxWfca\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwkbnl4py6A\u002flIeFWtO8w7\u002fyQc9m1efCP0YldQKaCNu\u002fumsJ+aBn4b8AAAAAAAAAAN9PjZduEsM\u002fhjjWxW003L9OYhBYObS4P9cS8kHPZsW\u002f8BZIUPwYsz9uowG8BRLEPwAAAAAAAPh\u002f1sVtNIC30D\u002fxY8xdS8jfv33Qs1n1uao\u002f0m9fB84Z0b9DrWnecYrgP8IXJlMFo6K\u002f\u002fKnx0k1icD8730+Nl27CP7raiv1l97Q\u002fm1Wfq63Yn78AAAAAAAAAAB3J5T+k39Y\u002frWnecYqOxD9wXwfOGVGqvynLEMe6uMW\u002fD5wzorQ3qL+Nl24Sg8DKP7raiv1l97Q\u002fSgwCK4cWub9yio7k8h\u002favyzUmuYdp8g\u002f8rBQa5p3vL\u002f+ZffkYaHGv\u002f5D+u3rwLk\u002foWez6nO1tT+dgCbChqfHv7raiv1l97Q\u002fJ6CJsOHptT9\u002f2T15WKjZv4xK6gQ0EbY\u002frrZif9k9wT8AAAAAAAAAAC9uowG8Bco\u002fVTAqqRPQxD+3Yn\u002fZPXnIv7raiv1l97Q\u002f3SQGgZVDy7+gGi\u002fdJAaxv1r1udqK\u002fc0\u002f5j+k374O4r9os+pztRXLPxNhw9MrZbk\u002fkKD4Meautb8xCKwcWmTXP5T2Bl+YTGU\u002f","shape":"13, 9"},"zmax":1,"zmid":0,"zmin":-1,"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eSocial Grade \u2013 Course\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eHeatmap: All Stations vs Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"font":{"family":"Arial, sans-serif","size":11},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"}},"yaxis":{"title":{"text":"\u003cb\u003eStation\u003c\u002fb\u003e"}},"height":700,"plot_bgcolor":"white","paper_bgcolor":"white"},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+<div class="section plot-container">
+<html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="heatmap-social_grade__regular_service" class="plotly-graph-div" style="height:700px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("heatmap-social_grade__regular_service")) {                    Plotly.newPlot(                        "heatmap-social_grade__regular_service",                        [{"colorbar":{"len":0.7,"thickness":20,"title":{"text":"\u003cb\u003eCorrelation\u003c\u002fb\u003e"}},"colorscale":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"hovertemplate":"\u003cb\u003eStation:\u003c\u002fb\u003e %{y}\u003cbr\u003e\u003cb\u003eTeam:\u003c\u002fb\u003e %{x}\u003cbr\u003e\u003cb\u003eCorrelation:\u003c\u002fb\u003e %{z:.4f}\u003cextra\u003e\u003c\u002fextra\u003e","text":{"dtype":"f8","bdata":"Rrbz\u002fdR40b9GtvP91HjRP\u002fyp8dJNYqC\u002fN4lBYOXQ0r\u002f8qfHSTWKgv30\u002fNV66SdQ\u002fGQRWDi2yzb83iUFg5dDCvycxCKwcWsQ\u002fXI\u002fC9Shczz99PzVeuknUv8dLN4lBYOE\u002fPzVeukkM2r8UrkfhehTeP5qZmZmZmcm\u002f3SQGgZVD078730+Nl26SPwAAAAAAAPh\u002fcT0K16Nw1b9xPQrXo3C9P6AaL90kBsG\u002fIbByaJHt1L\u002fwp8ZLN4nBPwwCK4cW2c4\u002f6SYxCKwcqr8GgZVDi2zHv+XQItv5fto\u002fc2iR7Xw\u002ftb\u002fsUbgehevBP4PAyqFFttO\u002fGy\u002fdJAaBtT\u002fFILByaJHNv7TIdr6fGt8\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002f2c73U+Olqz9iEFg5tMjivzm0yHa+n8q\u002f001iEFg5tL8K16NwPQrXP2q8dJMYBKa\u002fSgwCK4cWyb+BlUOLbOfbvzMzMzMzM9s\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fukkMAiuHpj9YObTIdr6\u002fP7gehetRuOI\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f+58PzVeusm\u002f30+Nl24S0z8GgZVDi2zfPylcj8L1KKw\u002fd76fGi\u002fd1L+LbOf7qfHSP6wcWmQ738+\u002fsHJoke18z7\u002fb+X5qvHSjPylcj8L1KLw\u002fi2zn+6nx0r+F61G4HoXTPwAAAAAAAPh\u002fnMQgsHJo0T\u002fLoUW28\u002f3cv\u002fhT46WbxMC\u002fHVpkO99P1b8Sg8DKoUXmP+58PzVeuuE\u002f\u002ftR46SYx0L\u002fjpZvEILDav3npJjEIrJy\u002f16NwPQrXwz9aZDvfT42nv1pkO99Pjbe\u002fEoPAyqFF1r8CK4cW2c7XP\u002fp+arx0k7g\u002fSOF6FK5Hwb\u002fTTWIQWDncP3npJjEIrJy\u002f7nw\u002fNV660T97FK5H4XrUvy2yne+nxsu\u002fUI2XbhKDwL+6SQwCK4fGvwrXo3A9Ct8\u002fzczMzMzM1D\u002fZzvdT46WbP3npJjEIrJy\u002f8KfGSzeJ0T956SYxCKzcv39qvHSTGNS\u002fEoPAyqFF1j+TGARWDi3Cv+xRuB6F69E\u002fAAAAAAAAAAD6fmq8dJOYP3npJjEIrJy\u002f+n5qvHSTiL8bL90kBoHFvxBYObTIds6\u002fZmZmZmZm3r+amZmZmZnZP3WTGARWDuE\u002fRIts5\u002fupsb8ZBFYOLbK9P1yPwvUoXNc\u002f","shape":"13, 9"},"textfont":{"color":"black","size":11},"texttemplate":"%{text:.3f}","x":{"dtype":"i1","bdata":"BgcICQoLDA0O"},"y":["Sociometric","Personal Interview","Lecture","Tent Building","ObjectBuilding","Water Station","Group Discussion","Technical Interview","Lower-body Rappelling & Locking","Prusik Climbing & Knot Passing","Knot Passing while Rappelling (lower harness)","Knot Passing while Rappelling (upper harness)","All Stations Avg"],"z":{"dtype":"f8","bdata":"vVKWIY510b8KaCJseHrRP5f\u002fkH77OqC\u002fYhBYObTI0r+5jQbwFkigv2x4eqUsQ9Q\u002fbxKDwMqhzb\u002fA7J48LNTCv0i\u002ffR04Z8Q\u002f1CtlGeJYzz\u002fKVMGopE7Uv8dLN4lBYOE\u002ft9EA3gIJ2r\u002fZX3ZPHhbeP6pgVFInoMm\u002f7uvAOSNK078730+Nl26SPwAAAAAAAPh\u002frIvbaABv1b+0WfW52oq9PwfwFkhQ\u002fMC\u002fmEwVjErq1L\u002fwp8ZLN4nBP4SezarP1c4\u002f6SYxCKwcqr8oDwu1pnnHv7pJDAIrh9o\u002fc2iR7Xw\u002ftb\u002fsUbgehevBP9DVVuwvu9O\u002fx0s3iUFgtT+jkjoBTYTNvyxlGeJYF98\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fgZVDi2znqz9iEFg5tMjiv8IXJlMFo8q\u002f001iEFg5tL81XrpJDALXP\u002fH0SlmGOKa\u002f9P3UeOkmyb80gLdAguLbv+cdp+hILts\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fQYLix5i7pj8EVg4tsp2\u002fPzC7Jw8LteI\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f921hHzQs8m\u002faLPqc7UV0z\u002f1udqK\u002fWXfPylcj8L1KKw\u002f7lpCPujZ1L9PHhZqTfPSP5tVn6ut2M+\u002fBoGVQ4tsz78zMzMzMzOjP30\u002fNV66Sbw\u002fi2zn+6nx0r+F61G4HoXTPwAAAAAAAPh\u002fT6+UZYhj0T\u002fcaABvgQTdvxniWBe30cC\u002fpb3BFyZT1b9O0ZFc\u002fkPmP1g5tMh2vuE\u002fhjjWxW000L8wuycPC7Xav6+UZYhjXZy\u002fXwfOGVHawz+\u002fDpwzorSnv1pkO99Pjbe\u002fEoPAyqFF1r8tsp3vp8bXPxsN4C2QoLg\u002fJlMFo5I6wb\u002fTTWIQWDncP6+UZYhjXZy\u002f3bWEfNCz0T+mm8QgsHLUvy2yne+nxsu\u002fxyk6kst\u002fwL\u002fc14FzRpTGv77BFyZTBd8\u002fzczMzMzM1D9TliGOdXGbP6+UZYhjXZy\u002ftFn1udqK0T8BTYQNT6\u002fcv5Axdy0hH9S\u002fEoPAyqFF1j9yio7k8h\u002fCvyegibDh6dE\u002fAAAAAAAAAAAwKqkT0ESYP6+UZYhjXZy\u002fE2HD0ytlib+BBMWPMXfFvzLmriXkg86\u002fVp+rrdhf3r9eS8gHPZvZPxueXinLEOE\u002fRIts5\u002fupsb\u002fFILByaJG9P21Wfa62Ytc\u002f","shape":"13, 9"},"zmax":1,"zmid":0,"zmin":-1,"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"color":"#2c3e50"},"text":"\u003cb\u003eSocial Grade \u2013 Regular Service\u003c\u002fb\u003e\u003cbr\u003e\u003csub\u003eHeatmap: All Stations vs Teams\u003c\u002fsub\u003e","x":0.5,"xanchor":"center"},"font":{"family":"Arial, sans-serif","size":11},"xaxis":{"title":{"text":"\u003cb\u003eTeam Number (Year)\u003c\u002fb\u003e"}},"yaxis":{"title":{"text":"\u003cb\u003eStation\u003c\u002fb\u003e"}},"height":700,"plot_bgcolor":"white","paper_bgcolor":"white"},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+</div>
+
+            <div class="findings">
+                <h3>🎓 Key Findings & Insights</h3>
+                <ul>
+                    <li><strong style="color:#667eea;">Lecture & Technical Interview:</strong> The strongest improvement trend!
+                        Correlation with Social Grade metrics jumped by 0.58–0.75, making these increasingly reliable evaluators.</li>
+                    
+                    <li><strong style="color:#667eea;">Water Station:</strong> Excellent predictor of Social Grade – Regular Service 
+                        (r ≈ 0.46–0.58), showing a sharp upward trend in recent teams.</li>
+                    
+                    <li><strong style="color:#f5576c;">Rope-related Stations (Prusik, Knot Passing, Rappelling):</strong> 
+                        Trending downward, suggesting their predictive power is fading and may need recalibration.</li>
+                    
+                    <li><strong style="color:#667eea;">Group Discussion:</strong> Shows interesting divergence—improving against Overall Soc 
+                        but declining against Social Grade – Course. Context matters!</li>
+                    
+                    <li><strong style="color:#764ba2;">Overall Trend:</strong> All Stations Average correlation with Social Grade – Regular Service 
+                        has improved from –0.01 (team 6) to 0.37 (team 14), with notable volatility in middle years.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 40px; padding: 20px; background: #f0f4ff; border-radius: 8px; border-left: 4px solid #667eea;">
+                <strong>💡 Recommendation:</strong> Use Lecture and Technical Interview stations as primary evaluators.
+                Consider down-weighting physical/rope tasks and investigating why they've become less predictive.
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated automatically from social station yearly correlation data | Teams 6–14 | Last updated: 2024
+        </div>
+    </body>
+    </html>
+    

@@ -1,0 +1,36 @@
+Test,Target,Correlation,N_Samples
+Sociometric,Social Grade – Course,0.02312884014324871,53
+Sociometric,Social Grade – Regular Service,0.13205583513290606,41
+Sociometric,Total Votes,0.11991112008061286,55
+Sociometric,Training Commander,-0.14648283007723506,55
+Sociometric,Overall Average Soc,-0.03365658812412021,33
+Personal Interview,Social Grade – Course,-0.04781407396378439,47
+Personal Interview,Social Grade – Regular Service,0.11903095271781049,35
+Personal Interview,Total Votes,0.02297928508231371,48
+Personal Interview,Training Commander,0.22741669413841673,48
+Personal Interview,Overall Average Soc,0.18503362070866766,33
+Lecture,Social Grade – Course,0.11641683212266446,53
+Lecture,Social Grade – Regular Service,0.06276142336450763,41
+Lecture,Total Votes,0.15575957876987515,55
+Lecture,Training Commander,-0.07310272830414732,55
+Lecture,Overall Average Soc,-0.2451287373837441,33
+Tent Building,Social Grade – Course,0.27204901825093136,31
+Tent Building,Social Grade – Regular Service,0.1103012071576485,25
+Tent Building,Total Votes,0.29548324065866993,31
+Tent Building,Training Commander,0.10670576965120737,31
+Tent Building,Overall Average Soc,-0.154861452994857,22
+ObjectBuilding,Social Grade – Course,0.25099362027166255,53
+ObjectBuilding,Social Grade – Regular Service,0.1671451852209611,41
+ObjectBuilding,Total Votes,0.09362957886234234,55
+ObjectBuilding,Training Commander,0.2632364850590248,55
+ObjectBuilding,Overall Average Soc,0.08995177221301925,33
+Water Station,Social Grade – Course,0.17652277469894884,22
+Water Station,Social Grade – Regular Service,0.40589154244201303,16
+Water Station,Total Votes,0.18228820158709114,24
+Water Station,Training Commander,0.39148973440745405,24
+Water Station,Overall Average Soc,0.02802379813155101,11
+Group Discussion,Social Grade – Course,-0.13835005205601641,29
+Group Discussion,Social Grade – Regular Service,-0.08400225093458707,23
+Group Discussion,Total Votes,-0.26432020597477446,31
+Group Discussion,Training Commander,0.2631807857265782,31
+Group Discussion,Overall Average Soc,0.5986523132828679,11

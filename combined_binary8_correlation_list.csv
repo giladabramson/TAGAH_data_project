@@ -1,0 +1,99 @@
+Test,Target,Correlation
+Sociometric,Social Grade – Course,0.014815986463395846
+Sociometric,Social Grade – Regular Service,0.017850916979521823
+Sociometric,Total Votes,0.07128456795426463
+Sociometric,Training Commander,-0.0684817836344431
+Sociometric,Overall Average Soc,-0.004450020647642565
+Sociometric,Professional Grade – Course,0.037361429764924264
+Sociometric,Professional Grade – Regular Service,0.028070862350526072
+Sociometric,Total Votes,0.07128456795426463
+Sociometric,Training Commander,-0.0684817836344431
+Sociometric,Professional Level Soc,0.07111263198324091
+Personal Interview,Social Grade – Course,-0.03713986110683842
+Personal Interview,Social Grade – Regular Service,-0.11569132921818435
+Personal Interview,Total Votes,-0.027767820729210232
+Personal Interview,Training Commander,-0.05889930788327195
+Personal Interview,Overall Average Soc,-0.016320666505939083
+Personal Interview,Professional Grade – Course,-0.13119350529238824
+Personal Interview,Professional Grade – Regular Service,-0.16244487902354268
+Personal Interview,Total Votes,-0.027767820729210232
+Personal Interview,Training Commander,-0.05889930788327195
+Personal Interview,Professional Level Soc,-0.08129808123378754
+Lecture,Social Grade – Course,0.12422477964686454
+Lecture,Social Grade – Regular Service,0.07555470493175036
+Lecture,Total Votes,0.12269634343899774
+Lecture,Training Commander,0.14083592522775537
+Lecture,Overall Average Soc,0.13589864282579647
+Lecture,Professional Grade – Course,0.11193488572329961
+Lecture,Professional Grade – Regular Service,0.10005928393106499
+Lecture,Total Votes,0.12269634343899774
+Lecture,Training Commander,0.14083592522775537
+Lecture,Professional Level Soc,0.015165738077074636
+Tent Building,Social Grade – Course,-0.012916277548561781
+Tent Building,Social Grade – Regular Service,-0.029280643975463795
+Tent Building,Total Votes,-0.058231958318995615
+Tent Building,Training Commander,-0.02449061194568839
+Tent Building,Overall Average Soc,-0.10289136138333593
+Tent Building,Professional Grade – Course,-0.07474173449992944
+Tent Building,Professional Grade – Regular Service,-0.016758999622771092
+Tent Building,Total Votes,-0.058231958318995615
+Tent Building,Training Commander,-0.02449061194568839
+Tent Building,Professional Level Soc,-0.13066352201820403
+ObjectBuilding,Social Grade – Course,0.021022235198609296
+ObjectBuilding,Social Grade – Regular Service,-0.08390871109386713
+ObjectBuilding,Total Votes,-0.0608933855459065
+ObjectBuilding,Training Commander,0.01868535538878655
+ObjectBuilding,Professional Grade – Course,-0.07505341967299178
+ObjectBuilding,Professional Grade – Regular Service,-0.12999548356041193
+ObjectBuilding,Total Votes,-0.0608933855459065
+ObjectBuilding,Training Commander,0.01868535538878655
+Technical Interview,Social Grade – Course,-0.05666717086899777
+Technical Interview,Social Grade – Regular Service,-0.09418083696788765
+Technical Interview,Total Votes,0.10865757000322893
+Technical Interview,Training Commander,0.06290427967469976
+Technical Interview,Overall Average Soc,-0.0642268957089769
+Technical Interview,Professional Grade – Course,0.03478424506115734
+Technical Interview,Professional Grade – Regular Service,0.10797211614562585
+Technical Interview,Total Votes,0.10865757000322893
+Technical Interview,Training Commander,0.06290427967469976
+Technical Interview,Professional Level Soc,0.09845933556790683
+Lower-body Rappelling & Locking,Social Grade – Course,0.06401570045568093
+Lower-body Rappelling & Locking,Social Grade – Regular Service,0.07098922247612773
+Lower-body Rappelling & Locking,Total Votes,0.06901771972942412
+Lower-body Rappelling & Locking,Training Commander,0.03381028257824398
+Lower-body Rappelling & Locking,Overall Average Soc,0.014967865125221127
+Lower-body Rappelling & Locking,Professional Grade – Course,0.21201339927853846
+Lower-body Rappelling & Locking,Professional Grade – Regular Service,0.17846608660688834
+Lower-body Rappelling & Locking,Total Votes,0.06901771972942412
+Lower-body Rappelling & Locking,Training Commander,0.03381028257824398
+Lower-body Rappelling & Locking,Professional Level Soc,0.22936299366808485
+Prusik Climbing & Knot Passing,Social Grade – Course,0.07485624865586309
+Prusik Climbing & Knot Passing,Social Grade – Regular Service,-0.030394620004345563
+Prusik Climbing & Knot Passing,Total Votes,0.07158485708439219
+Prusik Climbing & Knot Passing,Training Commander,0.029004551352481436
+Prusik Climbing & Knot Passing,Overall Average Soc,-0.1174498028444216
+Prusik Climbing & Knot Passing,Professional Grade – Course,0.13349011960052892
+Prusik Climbing & Knot Passing,Professional Grade – Regular Service,-0.0061737465231507475
+Prusik Climbing & Knot Passing,Total Votes,0.07158485708439219
+Prusik Climbing & Knot Passing,Training Commander,0.029004551352481436
+Prusik Climbing & Knot Passing,Professional Level Soc,0.13368084103413844
+Knot Passing while Rappelling (lower harness),Social Grade – Course,-0.10448009628971461
+Knot Passing while Rappelling (lower harness),Social Grade – Regular Service,-0.016087273976272715
+Knot Passing while Rappelling (lower harness),Total Votes,-0.04817005633746375
+Knot Passing while Rappelling (lower harness),Training Commander,0.10190493307301367
+Knot Passing while Rappelling (lower harness),Overall Average Soc,-0.029899142207734417
+Knot Passing while Rappelling (lower harness),Professional Grade – Course,0.14985428818239166
+Knot Passing while Rappelling (lower harness),Professional Grade – Regular Service,0.1889107339459451
+Knot Passing while Rappelling (lower harness),Total Votes,-0.04817005633746375
+Knot Passing while Rappelling (lower harness),Training Commander,0.10190493307301367
+Knot Passing while Rappelling (lower harness),Professional Level Soc,0.17666012325235572
+Knot Passing while Rappelling (upper harness),Social Grade – Course,-0.10817382446920518
+Knot Passing while Rappelling (upper harness),Social Grade – Regular Service,0.01196612993919188
+Knot Passing while Rappelling (upper harness),Total Votes,0.03989572093623255
+Knot Passing while Rappelling (upper harness),Training Commander,0.053894971765379565
+Knot Passing while Rappelling (upper harness),Overall Average Soc,-0.07553550539937205
+Knot Passing while Rappelling (upper harness),Professional Grade – Course,0.1511120159671737
+Knot Passing while Rappelling (upper harness),Professional Grade – Regular Service,0.2333139859412625
+Knot Passing while Rappelling (upper harness),Total Votes,0.03989572093623255
+Knot Passing while Rappelling (upper harness),Training Commander,0.053894971765379565
+Knot Passing while Rappelling (upper harness),Professional Level Soc,0.2793359364225839
